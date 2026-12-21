@@ -39,7 +39,10 @@ dotnet pack ObserverMessage -c Release -o artifacts
 ## Git and releases
 
 - `master` is protected: work on a branch, open a PR, CI (`build`, `test-netframework`) must be green.
-  Ivan merges PRs from GitHub; do not merge or push to `master` yourself.
+  Never push to `master` directly.
+- After opening a PR, Claude reviews it, fixes what it finds, waits for green CI, then squash-merges and
+  deletes the branch. Stop and ask Ivan instead of merging if the review leaves a doubt, if CI still fails
+  after the fixes, or if the PR touches secrets, permissions or the CI workflow.
 - Release: date the CHANGELOG entry, merge, then Ivan pushes a tag `vX.Y.Z`. The tag sets the package
   version and the `publish` job pushes to nuget.org with Trusted Publishing (OIDC via `NuGet/login@v1`,
   secret `NUGET_USER`). There is no API key; never add one. Do not create or push tags unless asked.
